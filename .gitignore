@@ -1,0 +1,5 @@
+.env
+session.json
+*.session
+__pycache__/
+.venv/.DS_Store

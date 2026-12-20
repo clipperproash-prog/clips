@@ -1,0 +1,4 @@
+instagrapi
+python-telegram-bot==21.*
+psycopg2-binary
+requests
