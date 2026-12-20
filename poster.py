@@ -53,13 +53,14 @@ def post_once():
         session = row["session_json"]
         if isinstance(session, str):
             session = json.loads(session)
-        cl.load_settings(session)
+        cl.set_settings(session)
         kwargs = {"caption": CAPTION}
         if COVER.exists():
-            kwargs["thumbnail"] = COVER
+            kwargs["thumbnail"] = str(COVER)
         cl.clip_upload(clip, **kwargs)
     except Exception as e:
         print(f"[poster] FAILED {account}: {type(e).__name__}: {e}")
+        import traceback; traceback.print_exc()
         notify(f"❌ {account} failed at {clip.name}: {e}")
         return
 
