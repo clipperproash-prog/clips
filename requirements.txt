@@ -1,4 +1,4 @@
-instagrapi
+instagrapi==3.2.26
 python-telegram-bot==21.*
 psycopg2-binary
 requests

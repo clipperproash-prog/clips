@@ -32,7 +32,7 @@ def upsert_account(account, session_json, total_clips):
             ON CONFLICT (account) DO UPDATE
               SET session_json = EXCLUDED.session_json,
                   status = 'pending'
-        """, (account, json.dumps(session_json), total_clips))
+        """, (account, session_json, total_clips))
 
 def pick_next_account():
     with conn() as c, c.cursor(cursor_factory=RealDictCursor) as cur:

@@ -50,7 +50,10 @@ def post_once():
 
     try:
         cl = Client()
-        cl.load_settings(json.loads(row["session_json"]))
+        session = row["session_json"]
+        if isinstance(session, str):
+            session = json.loads(session)
+        cl.load_settings(session)
         kwargs = {"caption": CAPTION}
         if COVER.exists():
             kwargs["thumbnail"] = COVER
